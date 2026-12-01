@@ -560,3 +560,61 @@
     justify-content: center;
   }
 }
+/* ===== Week 9 additions: add-project form and search box ===== */
+.project-form {
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background-color: var(--bg-light);
+}
+
+.project-form h3 {
+  color: var(--text-dark);
+}
+
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+
+.form-error {
+  color: var(--error-color);
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.project-search {
+  max-width: 500px;
+  margin: -1.5rem auto 2rem;
+}
+
+.project-search input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+  font-size: 1rem;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+
+.project-search input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

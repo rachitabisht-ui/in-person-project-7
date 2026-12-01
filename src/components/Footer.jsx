@@ -6,8 +6,8 @@ const Footer = () => {
       <div className="container">
         <div className="footer-content">
           <div className="footer-section">
-            <h3>John Doe</h3>
-            <p>Full Stack Developer</p>
+            <h3>Alex Johnson</h3>
+            <p>Frontend Developer & UI Designer</p>
           </div>
 
           <div className="footer-section">
@@ -32,12 +32,15 @@ const Footer = () => {
               <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
                 Twitter
               </a>
+              <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer">
+                Dribbble
+              </a>
             </div>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; {currentYear} John Doe. All rights reserved.</p>
+          <p>&copy; {currentYear} Alex Johnson. All rights reserved.</p>
         </div>
       </div>
     </footer>

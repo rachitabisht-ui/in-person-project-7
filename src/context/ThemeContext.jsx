@@ -1,45 +1,47 @@
 import { createContext, useState, useContext, useEffect } from 'react';
 
-// TODO: Create the ThemeContext using createContext()
-const ThemeContext = null; // Replace with createContext()
+// Context = a "broadcast channel" for a value. Any component under <ThemeProvider>
+// can read the theme with useTheme(), with no props passed down through the tree.
+const ThemeContext = createContext();
 
-// Custom hook for using theme
+// Custom hook: a one-line way for components to read the context.
+// It throws if a component is not inside the provider, so the mistake is loud, not a silent undefined.
 export const useTheme = () => {
-  // TODO: Get context using useContext
-  // TODO: Add error handling if context is not found
-  // Hint: throw new Error('useTheme must be used within ThemeProvider')
-
-  return {}; // TODO: Return the context
+  const context = useContext(ThemeContext);
+  if (!context) {
+    throw new Error('useTheme must be used within ThemeProvider');
+  }
+  return context;
 };
 
-// Provider component
 export const ThemeProvider = ({ children }) => {
-  // TODO: Initialize theme state
-  // Hint: Check localStorage first, default to 'light'
-  // const [theme, setTheme] = useState(() => {
-  //   return localStorage.getItem('theme') || 'light';
-  // });
+  // Lazy initializer: this function runs once, on the first render only,
+  // so localStorage is read once and a saved 'dark' is used from the very first paint.
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('theme') || 'light';
+  });
 
-  // TODO: Create a useEffect to:
-  // 1. Set data-theme on the <html> element: document.documentElement.setAttribute('data-theme', theme)
-  // 2. Save theme to localStorage
-  // This should run whenever theme changes
-  // useEffect(() => {
-  //   // Your code here
-  // }, [theme]);
+  // Effect = side effects that must not happen during render (touching the DOM, writing storage).
+  // [theme] means: run after the first render, then again only when theme changes.
+  useEffect(() => {
+    // On <html>, so index.css's [data-theme="dark"] variables reach the whole page,
+    // Navbar and Footer included (CSS custom properties only inherit downward).
+    document.documentElement.setAttribute('data-theme', theme);
+    // Persist the choice so it survives a reload.
+    localStorage.setItem('theme', theme);
+  }, [theme]);
 
-  // TODO: Create toggleTheme function
-  // const toggleTheme = () => {
-  //   // Switch between 'light' and 'dark'
-  // };
-
-  // TODO: Create the value object with theme and toggleTheme
-  const value = {
-    // Add theme and toggleTheme here
+  // Updater form (prev => ...) always flips the latest value.
+  const toggleTheme = () => {
+    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
   };
 
-  // TODO: Return the Provider with value and children
+  // Everything consumers can read.
+  const value = { theme, toggleTheme };
+
   return (
-    <div>{children}</div> // Replace with actual Provider
+    <ThemeContext.Provider value={value}>
+      {children}
+    </ThemeContext.Provider>
   );
 };
